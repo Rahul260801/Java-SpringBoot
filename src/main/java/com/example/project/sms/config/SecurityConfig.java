@@ -19,7 +19,6 @@ import org.springframework.security.provisioning.InMemoryUserDetailsManager;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 
-//update-7
 @Configuration
 @RequiredArgsConstructor
 public class SecurityConfig {
@@ -44,16 +43,6 @@ public class SecurityConfig {
                         .addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class);
         return http.build();
     }
-// below is previous version way
-//    @Bean
-//    public AuthenticationProvider authenticationProvider() {
-//        DaoAuthenticationProvider provider=new DaoAuthenticationProvider();
-//        provider.setUserDetailsService(
-//                userDetailsService
-//        );
-//        provider.setPasswordEncoder(passwordEncoder);
-//        return provider;
-//    }
     @Bean
     public AuthenticationProvider authenticationProvider() {
     DaoAuthenticationProvider provider = new DaoAuthenticationProvider(userDetailsService);
@@ -64,15 +53,5 @@ public class SecurityConfig {
     public AuthenticationManager authenticationManager(AuthenticationConfiguration config) throws Exception{
         return config.getAuthenticationManager();
     }
-
-
-
-    // below one not needed now b/c of update 9
-//    @Bean
-//    public UserDetailsService userDetailsService(){
-//        UserDetails user = User.builder().username("user").password(passwordEncoder.encode("password")).roles("USER").build();
-//        UserDetails admin = User.builder().username("admin").password(passwordEncoder.encode("admin")).roles("ADMIN").build();
-//        return new InMemoryUserDetailsManager(user,admin);
-//    }
 
 }
