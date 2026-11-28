@@ -20,6 +20,7 @@ import org.springframework.security.provisioning.InMemoryUserDetailsManager;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 
+//up-7
 @Configuration
 @RequiredArgsConstructor
 public class SecurityConfig {
@@ -27,22 +28,22 @@ public class SecurityConfig {
     private final UserDetailsService userDetailsService;
     private final PasswordEncoder passwordEncoder;
 
-    //up-3
+
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception{
         http.csrf(csrf->csrf.disable()).
                 authorizeHttpRequests( auth->auth.
-                requestMatchers("/auth/login")
+                requestMatchers("/auth/login","/auth/refresh")
                                 .permitAll()
-                               .requestMatchers(HttpMethod.GET,"/api/students/**")
+                               .requestMatchers(HttpMethod.GET,"/api/**")
                                .hasAnyRole("USER","ADMIN")
-                        .requestMatchers(HttpMethod.POST,"/api/students/**")
+                        .requestMatchers(HttpMethod.POST,"/api/**")
                         .hasRole("ADMIN")
-                        .requestMatchers(HttpMethod.PUT,"/api/students/**")
+                        .requestMatchers(HttpMethod.PUT,"/api/**")
                         .hasRole("ADMIN")
-                        .requestMatchers(HttpMethod.PATCH,"/api/students/**")
+                        .requestMatchers(HttpMethod.PATCH,"/api/**")
                         .hasRole("ADMIN")
-                        .requestMatchers(HttpMethod.DELETE,"/api/students/**")
+                        .requestMatchers(HttpMethod.DELETE,"/api/**")
                         .hasRole("ADMIN")
                                 .anyRequest()
                                 .authenticated()

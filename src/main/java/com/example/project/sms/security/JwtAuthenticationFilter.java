@@ -17,11 +17,11 @@ import org.springframework.web.filter.OncePerRequestFilter;
 
 import java.io.IOException;
 
-
+//up-8
 @Component
 @RequiredArgsConstructor
-public class JwtAuthenticationFilter extends OncePerRequestFilter { //Oprf allow us to execute our filtwr logicduring req processing
-    private final JwtService jwtService; //means on each incoming req we will check jwt token
+public class JwtAuthenticationFilter extends OncePerRequestFilter {
+    private final JwtService jwtService;
     private final UserDetailsService userDetailsService;
 
     protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain) throws ServletException, IOException {
@@ -30,13 +30,13 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter { //Oprf allow
             filterChain.doFilter(request,response);
             return;
         }
-        final String jwtToken = authorizationHeader.substring(7);//first 7 exculded means bearer with space
+        final String jwtToken = authorizationHeader.substring(7);
         final String username;
         try {
             username = jwtService.extractUsername(jwtToken);
         }
         catch (Exception e){
-            filterChain.doFilter(request,response);
+            response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
             return;
         }
         if (username!=null && SecurityContextHolder .getContext().getAuthentication()==null){
@@ -51,6 +51,10 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter { //Oprf allow
                     new WebAuthenticationDetailsSource().buildDetails(request)
             );
             SecurityContextHolder.getContext().setAuthentication(authentication);
+            }
+            else {
+                response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
+                return;
             }
         }
         filterChain.doFilter(request,response);
