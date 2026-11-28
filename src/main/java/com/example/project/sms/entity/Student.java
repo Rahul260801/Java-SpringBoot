@@ -21,6 +21,7 @@ import java.util.List;
 @AllArgsConstructor
 @EntityListeners(AuditingEntityListener.class)
 
+//up-1
 @SQLDelete(sql = "UPDATE Student SET deleted = true WHERE id = ?")
 @SQLRestriction("deleted = false ")
 public class Student {
@@ -32,6 +33,7 @@ public class Student {
     private String email;
     private String Number;
     private String password;
+    private String role = "USER";
     @CreatedDate
     @Column(nullable = false,updatable = false)
     private LocalDateTime createdAt;

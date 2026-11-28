@@ -4,6 +4,7 @@ import com.example.project.sms.security.JwtAuthenticationFilter;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.http.HttpMethod;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.AuthenticationProvider;
 import org.springframework.security.authentication.dao.DaoAuthenticationProvider;
@@ -26,12 +27,23 @@ public class SecurityConfig {
     private final UserDetailsService userDetailsService;
     private final PasswordEncoder passwordEncoder;
 
+    //up-3
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception{
         http.csrf(csrf->csrf.disable()).
                 authorizeHttpRequests( auth->auth.
                 requestMatchers("/auth/login")
                                 .permitAll()
+                               .requestMatchers(HttpMethod.GET,"/api/students/**")
+                               .hasAnyRole("USER","ADMIN")
+                        .requestMatchers(HttpMethod.POST,"/api/students/**")
+                        .hasRole("ADMIN")
+                        .requestMatchers(HttpMethod.PUT,"/api/students/**")
+                        .hasRole("ADMIN")
+                        .requestMatchers(HttpMethod.PATCH,"/api/students/**")
+                        .hasRole("ADMIN")
+                        .requestMatchers(HttpMethod.DELETE,"/api/students/**")
+                        .hasRole("ADMIN")
                                 .anyRequest()
                                 .authenticated()
         ).sessionManagement(session->
