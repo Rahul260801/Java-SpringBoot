@@ -22,7 +22,7 @@ import org.springframework.security.provisioning.InMemoryUserDetailsManager;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 
-//up-4,7
+//up-2
 @Configuration
 @RequiredArgsConstructor
 public class SecurityConfig {
@@ -37,7 +37,8 @@ public class SecurityConfig {
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception{
         http.csrf(csrf->csrf.disable()).
                 authorizeHttpRequests( auth->auth.
-                requestMatchers("/auth/login","/auth/refresh","/auth/logout")
+                        requestMatchers("/swagger-ui/**","/swagger-ui.html/**","/v3/api-docs/**").permitAll()
+                        .requestMatchers("/auth/login","/auth/refresh","/auth/logout")
                                 .permitAll()
                                .requestMatchers(HttpMethod.GET,"/api/**")
                                .hasAnyRole("USER","ADMIN")

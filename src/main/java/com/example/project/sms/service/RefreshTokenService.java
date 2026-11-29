@@ -13,7 +13,7 @@ import org.springframework.transaction.annotation.Transactional;
 import java.time.LocalDateTime;
 import java.util.UUID;
 
-//up-2
+
 @Service
 @RequiredArgsConstructor
 public class RefreshTokenService {
@@ -52,7 +52,7 @@ public class RefreshTokenService {
         return createRefreshToken(oldRefreshToken.getStudent().getEmail());
     }
     @Transactional
-    public void revokeRefreshToken(String token){//revoke refresh token so new access token not generate after logout
+    public void revokeRefreshToken(String token){
         RefreshToken refreshToken = refreshTokenRepository.findByToken(token).orElseThrow(()-> new InvalidRefreshTokenException("Invalid Refresh Token"));
         refreshToken.setRevoked(true);
         refreshTokenRepository.save(refreshToken);

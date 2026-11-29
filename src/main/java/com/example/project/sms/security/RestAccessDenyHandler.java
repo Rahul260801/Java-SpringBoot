@@ -13,7 +13,7 @@ import java.awt.*;
 import java.io.IOException;
 import java.util.Map;
 
-//up-6
+
 @Component
 public class RestAccessDenyHandler implements AccessDeniedHandler {
     private final ObjectMapper objectMapper = new ObjectMapper();

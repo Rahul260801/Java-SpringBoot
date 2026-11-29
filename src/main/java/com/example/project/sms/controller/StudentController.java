@@ -7,6 +7,11 @@ import com.example.project.sms.entity.Student;
 import com.example.project.sms.payload.ApiResponse;
 import com.example.project.sms.projection.StudentProjection;
 import com.example.project.sms.service.StudentService;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
+import io.swagger.v3.oas.annotations.responses.ApiResponses;
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
@@ -19,9 +24,13 @@ import java.time.LocalDateTime;
 import java.util.List;
 
 
-
+//up-4
 @RestController
 @RequestMapping("/api")
+@Tag(
+        name = "SMS",
+        description = "APIs for Managing studnet"
+)
 public class StudentController {
     @Autowired
     public final StudentService studentService;
@@ -30,8 +39,23 @@ public class StudentController {
         this.studentService = studentService;
     }
 
+    @Operation(
+            summary = "Get Students by ID",
+            description = "Retrives active student by id"
+    )
+    @ApiResponses({
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(
+                    responseCode = "200",
+                    description = "Student retrive successfully"
+            ), @io.swagger.v3.oas.annotations.responses.ApiResponse(
+                            responseCode = "404",
+                            description = "No student found"
+
+            )
+    })
+    @SecurityRequirement(name = "bearerAuth")
     @GetMapping("/{id}")
-    public ResponseEntity<ApiResponse<StudentResponseDto>> getById(@PathVariable Long id) {
+    public ResponseEntity<ApiResponse<StudentResponseDto>> getById(@Parameter(description = "StudentID",required = true) @PathVariable Long id) {
         StudentResponseDto students = studentService.getId(id);
         ApiResponse<StudentResponseDto> response = new ApiResponse<>(
                 true,
@@ -132,8 +156,6 @@ public class StudentController {
         return ResponseEntity.ok(studentService.getAllStudentSortByFirstName());
     }
     @GetMapping("/page")
-//    public ResponseEntity<Page<StudentResponseDto>> getAllStudents(@RequestParam(defaultValue = "0")int page,@RequestParam(defaultValue = "5") int size){
-//        return ResponseEntity.ok(studentService.getStudent(page, size));
     public ResponseEntity<Page<StudentResponseDto>> getAllStudents(Pageable pageable){
         return ResponseEntity.ok(studentService.getStudent(pageable));
     }

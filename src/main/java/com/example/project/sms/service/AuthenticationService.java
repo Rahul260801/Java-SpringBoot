@@ -16,7 +16,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestParam;
 
-//up-8
+
 
 @Service
 @RequiredArgsConstructor
@@ -61,7 +61,7 @@ public class AuthenticationService {
         );
     }
 
-    public void logout(String refreshToken){//if user logout will we delete JWT from db ? jwt is stateless so our access token is not stored in db so we not delete jwt in server side so at logout we revoke it
+    public void logout(String refreshToken){
         refreshTokenService.revokeRefreshToken(refreshToken);
     }
 }

@@ -16,7 +16,7 @@ import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.web.bind.annotation.*;
 
 
-//up-3,9
+
 @RestController
 @RequestMapping("/auth")
 @RequiredArgsConstructor
@@ -37,7 +37,7 @@ public class AuthController {
     }
 
     @PostMapping("/logout")
-    public ResponseEntity<String> logout(@RequestParam String refreshToken){//if user logout will we delete JWT from db ? jwt is stateless so our access token is not stored in db so we not delete jwt in server side so at logout we revoke it
+    public ResponseEntity<String> logout(@RequestParam String refreshToken){
        authenticationService.logout(refreshToken);
         return ResponseEntity.ok(
                 "Logout successfull"
