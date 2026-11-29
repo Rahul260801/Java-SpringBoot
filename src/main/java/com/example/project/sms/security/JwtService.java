@@ -20,10 +20,10 @@ public class JwtService {
     private String secret;
     @Value("${jwt.expiration}")
     private  long jwtExpiration;
-    //we need to convert oursecret string to usauble secret key for jwt signing
+
     private SecretKey getSignKey(){
-        byte[] keyBuytes = Decoders.BASE64.decode(secret);//our secret is 0base 64 string converts to bytes
-        return Keys.hmacShaKeyFor(keyBuytes);// it convertes bytes to secret key it later jwt uses for signing
+        byte[] keyBuytes = Decoders.BASE64.decode(secret);
+        return Keys.hmacShaKeyFor(keyBuytes);
     }
 
     public String generateToken(UserDetails userDetails){
@@ -33,20 +33,20 @@ public class JwtService {
                 .signWith(getSignKey())
                 .compact();
     }
-    public String extractUsername(String token){// take input as jwt token and in token return stored username but not directly
-        return extractClaim(token, Claims::getSubject); //from jwtclaim we need subject so we stored username in jwt subjectclaim
+    public String extractUsername(String token){
+        return extractClaim(token, Claims::getSubject);
     }
     public <T> T extractClaim(String token, Function<Claims,T> claimsResolver){
-        Claims claims = extractAllClaims(token);//we can extract different info from jwt other than username like subject,expiration ,issuedat
-        return claimsResolver.apply(claims);//extractclaim get actual claim from extractallclaim basically it select required info
+        Claims claims = extractAllClaims(token);
+        return claimsResolver.apply(claims);
     }
-    private Claims extractAllClaims(String token){// open and verifies the token
+    private Claims extractAllClaims(String token){
         return Jwts.parser().verifyWith(getSignKey())
                 .build()
                 .parseSignedClaims(token)
                 .getPayload();
     }
-    public boolean isTokenValid(String token,UserDetails userDetails){//token is jwt sent by client and user details are details of user curently identified
+    public boolean isTokenValid(String token,UserDetails userDetails){
         String username=extractUsername(token);
         return username.equals(userDetails.getUsername())&& !isTokenExpired(token);
     }

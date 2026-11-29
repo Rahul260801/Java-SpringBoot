@@ -127,6 +127,7 @@ public class StudentServiceImpl implements StudentService{
             exsStu.setLastName(dto.getLastName());
             exsStu.setEmail(dto.getEmail());
             exsStu.setNumber(dto.getNumber());
+            exsStu.setPassword(passwordEncoder.encode(dto.getPassword()));
 
             if (dto.getAddressRequestDto() !=null) {
                 Address address = exsStu.getAddress();

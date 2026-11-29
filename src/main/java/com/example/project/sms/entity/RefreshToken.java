@@ -7,7 +7,7 @@ import lombok.NoArgsConstructor;
 
 import java.time.LocalDateTime;
 
-//up-2
+
 @Data
 @NoArgsConstructor
 @AllArgsConstructor

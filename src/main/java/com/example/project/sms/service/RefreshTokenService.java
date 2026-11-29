@@ -2,6 +2,7 @@ package com.example.project.sms.service;
 
 import com.example.project.sms.entity.RefreshToken;
 import com.example.project.sms.entity.Student;
+import com.example.project.sms.exception.InvalidRefreshTokenException;
 import com.example.project.sms.repository.RefreshTokenRepository;
 import com.example.project.sms.repository.StudentRepository;
 import lombok.RequiredArgsConstructor;
@@ -12,29 +13,29 @@ import org.springframework.transaction.annotation.Transactional;
 import java.time.LocalDateTime;
 import java.util.UUID;
 
-//up-4
+//up-2
 @Service
 @RequiredArgsConstructor
 public class RefreshTokenService {
-    private final StudentRepository studentRepository;// to find student basis on email
-    private final RefreshTokenRepository refreshTokenRepository;// is for storing,updating refresh token in db
+    private final StudentRepository studentRepository;
+    private final RefreshTokenRepository refreshTokenRepository;
 
     @Value("${refresh.expiration-days}")
     private long refreshTokenExpiryDays;
 
     public RefreshToken createRefreshToken(String email){
-        Student student = studentRepository.findByEmail(email).orElseThrow(()-> new RuntimeException("Student not find with email"));
+        Student student = studentRepository.findByEmail(email).orElseThrow(()-> new InvalidRefreshTokenException("Student not find with email"));
         RefreshToken refreshToken = new RefreshToken();
-        refreshToken.setToken(UUID.randomUUID().toString());//random unique token generate and stored in db
+        refreshToken.setToken(UUID.randomUUID().toString());
 
-        refreshToken.setStudent(student);// token assoicated with student
-        refreshToken.setExpiryDate(LocalDateTime.now().plusDays(refreshTokenExpiryDays)); // setting expiry
-        refreshToken.setRevoked(false);// initlaly false b/c new token is valid
+        refreshToken.setStudent(student);
+        refreshToken.setExpiryDate(LocalDateTime.now().plusDays(refreshTokenExpiryDays));
+        refreshToken.setRevoked(false);
         return refreshTokenRepository.save(refreshToken);
     }
 
     public RefreshToken verifyRefreshToken(String token){
-        RefreshToken refreshToken = refreshTokenRepository.findByToken(token).orElseThrow(()-> new RuntimeException("invalid refresh token"));
+        RefreshToken refreshToken = refreshTokenRepository.findByToken(token).orElseThrow(()-> new InvalidRefreshTokenException("invalid refresh token"));
         if (refreshToken.isRevoked()){
             throw new RuntimeException("Refresh token revoked");
         }
@@ -46,8 +47,14 @@ public class RefreshTokenService {
 
     @Transactional
     public RefreshToken rotateRefreshToken(RefreshToken oldRefreshToken){
-        oldRefreshToken.setRevoked(true); //this invalidates the old refresh token now old token will not used
-        refreshTokenRepository.save(oldRefreshToken);// we're persisting old revoke state in the db
-        return createRefreshToken(oldRefreshToken.getStudent().getEmail()); // we take old token its assocaited student email and create new refresh token
+        oldRefreshToken.setRevoked(true);
+        refreshTokenRepository.save(oldRefreshToken);
+        return createRefreshToken(oldRefreshToken.getStudent().getEmail());
+    }
+    @Transactional
+    public void revokeRefreshToken(String token){//revoke refresh token so new access token not generate after logout
+        RefreshToken refreshToken = refreshTokenRepository.findByToken(token).orElseThrow(()-> new InvalidRefreshTokenException("Invalid Refresh Token"));
+        refreshToken.setRevoked(true);
+        refreshTokenRepository.save(refreshToken);
     }
 }
