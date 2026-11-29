@@ -25,13 +25,15 @@ import org.springframework.data.jpa.domain.Specification;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.multipart.MultipartFile;
 
+import java.io.IOException;
 import java.util.List;
 import java.util.stream.Collectors;
 
 import static java.util.Arrays.stream;
 
-
+//up-3,7
 @Slf4j
 @RequiredArgsConstructor
 @Service
@@ -41,6 +43,7 @@ public class StudentServiceImpl implements StudentService{
     private final DepartmentRepository departmentRepository;
     private final CourseRepository courseRepository;
     private final PasswordEncoder passwordEncoder;
+    private final FileStorageService fileStorageService;
 
 
     @Override
@@ -275,6 +278,31 @@ public class StudentServiceImpl implements StudentService{
         return students.stream().map(this::mapToResponse).toList();
     }
 
+    @Override
+    @Transactional
+    public StudentResponseDto uploadProfileImage(Long id, MultipartFile file) {
+        Student student=studentRepository.findById(id).orElseThrow(()-> new StudentNotFoundException("Student not found with id"));
+        if (file.isEmpty()){
+          throw new IllegalArgumentException("File cannot be empty");
+        }
+        String contentType=file.getContentType();
+        if (!"image/jpeg".equals(contentType) && !"image/png".equals(contentType)){
+            throw new IllegalArgumentException("only jpg and png image are allowed");
+        }
+        if (file.getSize()>5*1024*1024){
+            throw new IllegalArgumentException("File size must be less than 5 mb");
+        }
+        try {
+            String fileName=fileStorageService.storeFile(file);
+            student.setProfileImage(fileName);
+            Student updatedStu=studentRepository.save(student);
+            return mapToResponse(updatedStu);
+        }
+        catch (IOException e){
+            throw new RuntimeException("Failed to store profile image");
+        }
+    }
+
 
     private StudentResponseDto mapToResponse (Student student){
         StudentResponseDto dto =new StudentResponseDto();
@@ -282,6 +310,7 @@ public class StudentServiceImpl implements StudentService{
         dto.setFirstName(student.getFirstName());
         dto.setLastName(student.getLastName());
         dto.setEmail(student.getEmail());
+        dto.setProfileImage(student.getProfileImage());
 
         dto.setCreatedAt(student.getCreatedAt());
         dto.setUpdatedAt(student.getUpdatedAt());

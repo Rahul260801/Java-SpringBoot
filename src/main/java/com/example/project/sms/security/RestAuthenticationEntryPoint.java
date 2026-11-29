@@ -26,7 +26,7 @@ public class RestAuthenticationEntryPoint implements AuthenticationEntryPoint {
         response.setContentType(MediaType.APPLICATION_JSON_VALUE);
         objectMapper.writeValue(
                 response.getOutputStream(), Map.of(
-                        "status",491,"message","Authentication Required"
+                        "status",401,"message","Authentication Required"
                 )
         );
     }

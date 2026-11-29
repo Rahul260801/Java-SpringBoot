@@ -4,7 +4,7 @@ import lombok.Data;
 
 import java.time.LocalDateTime;
 import java.util.List;
-
+//up-2
 @Data
 public class StudentResponseDto {
     private Long id;
@@ -21,4 +21,6 @@ public class StudentResponseDto {
 
 
     private Long version;
+
+    private String profileImage;
 }

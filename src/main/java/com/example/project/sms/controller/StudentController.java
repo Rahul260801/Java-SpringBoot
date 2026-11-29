@@ -17,14 +17,16 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
 
 import java.time.LocalDateTime;
 import java.util.List;
 
 
-//up-4
+//up-8
 @RestController
 @RequestMapping("/api")
 @Tag(
@@ -200,6 +202,12 @@ public class StudentController {
     @GetMapping("/custom/dept")
     public List<StudentResponseDto> getAllCustomDept(String departmentName){
         return studentService.getStudentByDeptCustom(departmentName);
+    }
+
+    @SecurityRequirement(name = "bearerAuth")
+    @PostMapping(value = "/{id}/image",consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+    public ResponseEntity<StudentResponseDto> uploadProfile(@PathVariable Long id, @RequestParam("file")MultipartFile file){
+        return ResponseEntity.ok(studentService.uploadProfileImage(id,file));
     }
 
 }

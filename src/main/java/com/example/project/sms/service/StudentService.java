@@ -11,9 +11,11 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.multipart.MultipartFile;
 
 import java.util.List;
 
+//up-6
 public interface StudentService {
  StudentResponseDto getId(Long id);
 
@@ -43,4 +45,6 @@ List<StudentProjectionDto> getProjectionDto();
 
     List<StudentResponseDto> getAllStudentCustom();
     List<StudentResponseDto> getStudentByDeptCustom(@RequestParam  String departmentName);
+
+    StudentResponseDto uploadProfileImage(Long id, MultipartFile file);
 }

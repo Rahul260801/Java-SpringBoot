@@ -21,7 +21,7 @@ import java.util.List;
 @AllArgsConstructor
 @EntityListeners(AuditingEntityListener.class)
 
-
+//up-1
 @SQLDelete(sql = "UPDATE Student SET deleted = true WHERE id = ?")
 @SQLRestriction("deleted = false ")
 public class Student {
@@ -63,5 +63,8 @@ public class Student {
 
     @Version
     private Long version;
+
+    @Column(name = "profile_imageFName")
+    private String profileImage;
 
 }
