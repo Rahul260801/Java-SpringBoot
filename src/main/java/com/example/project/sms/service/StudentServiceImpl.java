@@ -17,6 +17,7 @@ import jakarta.persistence.OptimisticLockException;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.core.io.Resource;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
@@ -33,7 +34,7 @@ import java.util.stream.Collectors;
 
 import static java.util.Arrays.stream;
 
-//up-3,7
+//up-4
 @Slf4j
 @RequiredArgsConstructor
 @Service
@@ -300,6 +301,20 @@ public class StudentServiceImpl implements StudentService{
         }
         catch (IOException e){
             throw new RuntimeException("Failed to store profile image");
+        }
+    }
+
+    @Override
+    public Resource downloadImage(Long id) {
+        Student student= studentRepository.findById(id).orElseThrow(()-> new StudentNotFoundException("not found with id"));
+        String fileName=student.getProfileImage();
+        if (fileName==null || fileName.isBlank()){
+               throw  new ResourceNotFoundException("profile image not found ");
+        }
+        try {
+            return fileStorageService.loadFileAsResource(fileName);
+        } catch (IOException e) {
+            throw new ResourceNotFoundException("Profile Image file not found");
         }
     }
 

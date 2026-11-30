@@ -12,10 +12,12 @@ import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import org.springframework.core.io.Resource;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
@@ -26,7 +28,7 @@ import java.time.LocalDateTime;
 import java.util.List;
 
 
-//up-8
+//up-5
 @RestController
 @RequestMapping("/api")
 @Tag(
@@ -210,4 +212,33 @@ public class StudentController {
         return ResponseEntity.ok(studentService.uploadProfileImage(id,file));
     }
 
+    @Operation(
+            summary = "Downlaod image",
+            description = "Downlaod image with id"
+    )
+    @ApiResponses({
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(
+                    responseCode= "200",
+                    description = "Image download success"
+            ),
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(
+                    responseCode= "404",
+                    description = "Image not found"
+            )
+
+    }
+    )
+    @SecurityRequirement(name = "bearerAuth")
+    @GetMapping("/{id}/image")
+    public ResponseEntity<Resource> downloadImage(@PathVariable Long id) {
+
+        Resource resource = studentService.downloadImage(id);
+
+        return ResponseEntity.ok()
+                .contentType(MediaType.APPLICATION_OCTET_STREAM)
+                .header(
+                        HttpHeaders.CONTENT_DISPOSITION,
+                        "attachment; filename=\"" + resource.getFilename() + "\"")
+                .body(resource);
+    }
 }

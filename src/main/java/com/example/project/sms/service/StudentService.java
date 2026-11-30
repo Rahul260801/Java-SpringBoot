@@ -7,6 +7,7 @@ import com.example.project.sms.dto.StudentResponseDto;
 import com.example.project.sms.entity.Student;
 
 import com.example.project.sms.projection.StudentProjection;
+import org.springframework.core.io.Resource;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
@@ -15,7 +16,7 @@ import org.springframework.web.multipart.MultipartFile;
 
 import java.util.List;
 
-//up-6
+//up-3
 public interface StudentService {
  StudentResponseDto getId(Long id);
 
@@ -47,4 +48,6 @@ List<StudentProjectionDto> getProjectionDto();
     List<StudentResponseDto> getStudentByDeptCustom(@RequestParam  String departmentName);
 
     StudentResponseDto uploadProfileImage(Long id, MultipartFile file);
+
+    Resource downloadImage(Long id);
 }

@@ -1,6 +1,8 @@
 package com.example.project.sms.service;
 
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.core.io.Resource;
+import org.springframework.core.io.UrlResource;
 import org.springframework.stereotype.Service;
 import org.springframework.util.StringUtils;
 import org.springframework.web.multipart.MultipartFile;
@@ -12,7 +14,7 @@ import java.nio.file.Paths;
 import java.nio.file.StandardCopyOption;
 import java.util.UUID;
 
-//up-5
+//up-2
 @Service
 public class FileStorageServiceImpl implements FileStorageService{
     @Value("${file.upload-dir}")
@@ -38,5 +40,18 @@ public class FileStorageServiceImpl implements FileStorageService{
                 StandardCopyOption.REPLACE_EXISTING
         );
         return fileName;
+    }
+
+    @Override
+    public Resource loadFileAsResource(String fileName) throws IOException {
+        Path uploadPath =Paths.get(uploadDir).toAbsolutePath().normalize();
+        Path filePath=uploadPath.resolve(fileName).normalize();
+        Resource resource = new UrlResource(filePath.toUri());
+        if (resource.exists()&&resource.isReadable()){
+            return resource;
+        }
+        throw  new IOException(
+                "File Not found or readable"
+        );
     }
 }

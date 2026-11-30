@@ -19,7 +19,7 @@ import java.time.LocalDateTime;
 import java.util.HashMap;
 import java.util.Map;
 
-
+//up-6
 @Slf4j
 @RestControllerAdvice
 public class GlobalExceptionHandler {
@@ -33,6 +33,18 @@ public class GlobalExceptionHandler {
                 ex.getMessage(),
                 request.getRequestURI()
         );
+        return new ResponseEntity<>(response,HttpStatus.NOT_FOUND);
+    }
+
+    @ExceptionHandler(ResourceNotFoundException.class)
+    public ResponseEntity<ApiResponse<Object>> handleResourceNotFound(ResourceNotFoundException ex,HttpServletRequest req){
+        log.warn("Resource Not found",ex.getMessage());
+        ApiResponse<Object> response =new ApiResponse<>(false,
+                LocalDateTime.now(),
+                HttpStatus.NOT_FOUND.value(),
+                ex.getMessage(),
+                null
+                );
         return new ResponseEntity<>(response,HttpStatus.NOT_FOUND);
     }
 
