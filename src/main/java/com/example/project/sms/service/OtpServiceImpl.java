@@ -10,7 +10,7 @@ import org.springframework.stereotype.Service;
 import java.security.SecureRandom;
 import java.time.LocalDateTime;
 
-//up-1
+
 @Service
 @RequiredArgsConstructor
 public class OtpServiceImpl implements OtpService {

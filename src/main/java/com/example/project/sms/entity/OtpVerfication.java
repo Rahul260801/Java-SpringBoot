@@ -9,7 +9,7 @@ import lombok.Setter;
 
 import java.time.LocalDateTime;
 
-//up-2
+
 @Entity
 @Getter
 @Setter

@@ -17,6 +17,7 @@ import jakarta.persistence.OptimisticLockException;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.core.io.Resource;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
@@ -34,7 +35,7 @@ import java.util.stream.Collectors;
 
 import static java.util.Arrays.stream;
 
-
+//up-3
 @Slf4j
 @RequiredArgsConstructor
 @Service
@@ -46,7 +47,7 @@ public class StudentServiceImpl implements StudentService{
     private final PasswordEncoder passwordEncoder;
     private final FileStorageService fileStorageService;
 
-
+    @Cacheable(value = "students",key = "#id")
     @Override
     public StudentResponseDto getId(Long id) {
         log.debug("Fetching student with id {}", id);
