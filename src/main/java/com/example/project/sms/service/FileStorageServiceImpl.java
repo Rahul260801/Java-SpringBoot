@@ -14,7 +14,7 @@ import java.nio.file.Paths;
 import java.nio.file.StandardCopyOption;
 import java.util.UUID;
 
-//up-2
+
 @Service
 public class FileStorageServiceImpl implements FileStorageService{
     @Value("${file.upload-dir}")

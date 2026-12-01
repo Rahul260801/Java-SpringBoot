@@ -19,7 +19,7 @@ import java.time.LocalDateTime;
 import java.util.HashMap;
 import java.util.Map;
 
-//up-6
+
 @Slf4j
 @RestControllerAdvice
 public class GlobalExceptionHandler {

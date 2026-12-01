@@ -32,13 +32,13 @@ public class SecurityConfig {
     private final RestAuthenticationEntryPoint restAuthenticationEntryPoint;
     private final RestAccessDenyHandler restAccessDenyHandler;
 
-
+//up-9
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception{
         http.csrf(csrf->csrf.disable()).
                 authorizeHttpRequests( auth->auth.
                         requestMatchers("/swagger-ui/**","/swagger-ui.html/**","/v3/api-docs/**").permitAll()
-                        .requestMatchers("/auth/login","/auth/refresh","/auth/logout")
+                        .requestMatchers("/auth/login","/auth/refresh","/auth/logout","/auth/otp/**")
                                 .permitAll()
                                .requestMatchers(HttpMethod.GET,"/api/**")
                                .hasAnyRole("USER","ADMIN")

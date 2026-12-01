@@ -16,7 +16,7 @@ import org.springframework.web.multipart.MultipartFile;
 
 import java.util.List;
 
-//up-3
+
 public interface StudentService {
  StudentResponseDto getId(Long id);
 
