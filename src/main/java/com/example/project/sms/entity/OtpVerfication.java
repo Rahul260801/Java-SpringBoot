@@ -9,7 +9,7 @@ import lombok.Setter;
 
 import java.time.LocalDateTime;
 
-//up-4
+//up-2
 @Entity
 @Getter
 @Setter
@@ -21,4 +21,5 @@ public class OtpVerfication {
     private String otp;
     private LocalDateTime expiresAt;
     private boolean verified;
+    private int attempts=0;
 }
