@@ -17,6 +17,8 @@ import jakarta.persistence.OptimisticLockException;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.cache.annotation.CacheEvict;
+import org.springframework.cache.annotation.CachePut;
 import org.springframework.cache.annotation.Cacheable;
 import org.springframework.core.io.Resource;
 import org.springframework.data.domain.Page;
@@ -35,7 +37,7 @@ import java.util.stream.Collectors;
 
 import static java.util.Arrays.stream;
 
-//up-3
+//up-4
 @Slf4j
 @RequiredArgsConstructor
 @Service
@@ -118,7 +120,8 @@ public class StudentServiceImpl implements StudentService{
         throw new RuntimeException("somthing went wrong");
     }
 
-@Transactional
+    @CachePut(value = "students",key="#id")
+    @Transactional
     @Override
     public StudentResponseDto updateStud(Long id , StudentRequestDto dto) {
         Student exsStu = studentRepository.findById(id)
@@ -154,7 +157,7 @@ public class StudentServiceImpl implements StudentService{
             return mapToResponse(updStudent);
     }
 
-
+@CacheEvict(value = "students",key = "#id")
     @Override
     public void deleteById(Long id) {
         Student student = studentRepository.findById(id).orElseThrow(()->new StudentNotFoundException("student not found"));
