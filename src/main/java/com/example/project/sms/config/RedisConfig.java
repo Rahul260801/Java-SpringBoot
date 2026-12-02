@@ -10,7 +10,7 @@ import org.springframework.data.redis.serializer.StringRedisSerializer;
 
 import java.time.Duration;
 
-//up-3
+
 @Configuration
 @EnableCaching
 public class RedisConfig {
